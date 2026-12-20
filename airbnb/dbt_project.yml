@@ -38,3 +38,6 @@ models:
     # override the default settings defined above.
     dim:
       +materialized: table
+
+    src:
+      +materialized: ephemeral
