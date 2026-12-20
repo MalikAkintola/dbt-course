@@ -31,3 +31,10 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   airbnb:
+    # This config will be applied to all models within the example/ directory
+    +materialized: view
+
+    # Here, we define configurations for specific models. These settings will
+    # override the default settings defined above.
+    src:
+      +materialized: table
