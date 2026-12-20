@@ -36,5 +36,5 @@ models:
 
     # Here, we define configurations for specific models. These settings will
     # override the default settings defined above.
-    src:
+    dim:
       +materialized: table
