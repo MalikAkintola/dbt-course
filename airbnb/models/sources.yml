@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: airbnb
+    description: "Airbnb data source"
+    schema: raw
+    tables:
+      - name: listings
+        description: "Table containing Airbnb listings data"
+        identifier: raw_listings
+
+      - name: reviews
+        description: "Table containing Airbnb reviews data"
+        identifier: raw_reviews
+
+      - name: hosts
+        description: "Table containing Airbnb hosts data"
+        identifier: raw_hosts
