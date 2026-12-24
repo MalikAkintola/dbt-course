@@ -40,3 +40,29 @@ models:
               arguments:
                 values: ['t', 'f']
 
+  - name: fct_reviews
+    columns:
+      - name: review_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: listing_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_listings_cleansed')
+                field: listing_id
+
+      - name: reviewer_id
+        data_tests:
+          - not_null
+
+      - name: review_date
+        data_tests:
+          - not_null
+
+      - name: comments
+        data_tests:
+          - not_null
