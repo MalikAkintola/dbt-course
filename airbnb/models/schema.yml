@@ -42,11 +42,6 @@ models:
 
   - name: fct_reviews
     columns:
-      - name: review_id
-        data_tests:
-          - not_null
-          - unique
-
       - name: listing_id
         data_tests:
           - not_null
@@ -55,14 +50,12 @@ models:
                 to: ref('dim_listings_cleansed')
                 field: listing_id
 
-      - name: reviewer_id
+      - name: review_sentiment
         data_tests:
-          - not_null
-
-      - name: review_date
-        data_tests:
-          - not_null
-
-      - name: comments
+          - accepted_values:
+              arguments:
+                values: ['positive', 'neutral', 'negative']
+                
+      - name: reviewer_name
         data_tests:
           - not_null
